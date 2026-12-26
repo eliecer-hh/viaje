@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#101113);--ink:light-dark(#15161a,#f3f3f4);--mut:light-dark(#5d6069,#a9acb4);--line:light-dark(#e4e5e9,#2b2d33);--soft:light-dark(#f4f4f6,#1b1c20);--card:light-dark(#fff,#202126);--sh:0 1px 3px light-dark(#15161a1c,#0008),0 12px 36px light-dark(#15161a1f,#000a);
---lucas:light-dark(#ff6f52,#e8553a);--papeles:light-dark(#2f55f5,#3a5cf0);--dinero:light-dark(#ffc22e,#eeb01c);--vivienda:light-dark(#2bb673,#1f9c60);--ruta:light-dark(#84c8f7,#4f9fd6);
+--lucas:light-dark(#ff6f52,#e8553a);--papeles:light-dark(#2f55f5,#3a5cf0);--dinero:light-dark(#ffc22e,#eeb01c);--vivienda:light-dark(#2bb673,#1f9c60);--ruta:light-dark(#84c8f7,#4f9fd6);--personal:light-dark(#c07be0,#a463c8);
 --bad:light-dark(#c21a12,#ff857c);--act:light-dark(#2f55f5,#8aa2ff);--onact:light-dark(#fff,#0e0f12);--sel:light-dark(#14151a,#fff);
 --lucas-a:light-dark(#ff9a78,#f47a5c);--lucas-b:light-dark(#f9506a,#c93a55);--papeles-a:light-dark(#3d6bff,#4a70ff);--papeles-b:light-dark(#4a35e0,#3a2cc0);--dinero-a:light-dark(#ffdb5c,#f8c945);--dinero-b:light-dark(#ff9f2e,#d9801a);--vivienda-a:light-dark(#5fd89a,#36b87a);--vivienda-b:light-dark(#12a08c,#0f8574);--ruta-a:light-dark(#a9e2ff,#74bdf0);--ruta-b:light-dark(#4fa8f2,#3787c9)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -100,7 +100,7 @@ footer{border:0;padding:4px 16px max(16px,env(safe-area-inset-bottom,0px));backg
 @media(max-width:719px){header{padding:10px 10px 6px}header h1{display:none}#cuenta b{font-size:21px}nav{order:3;flex-basis:100%}nav button{flex:1 0 auto;padding:6px 8px;font-size:14.5px;justify-content:center}h2{font-size:27px}.big{font-size:44px}footer{padding-inline:8px;padding-bottom:max(8px,env(safe-area-inset-bottom,0px))}}
 #v-mapa,#g{overflow:visible}
 
-:root{--lucas:light-dark(#f0694a,#f58266);--papeles:light-dark(#4456ee,#8493ff);--dinero:light-dark(#dd9c0b,#f0bc3f);--vivienda:light-dark(#199465,#45c492);--ruta:light-dark(#2f93d6,#64b7ee)}
+:root{--lucas:light-dark(#f0694a,#f58266);--papeles:light-dark(#4456ee,#8493ff);--dinero:light-dark(#dd9c0b,#f0bc3f);--vivienda:light-dark(#199465,#45c492);--ruta:light-dark(#2f93d6,#64b7ee);--personal:light-dark(#a044c4,#cf8dea)}
 #acc{display:flex;gap:2px;align-items:center}#acc button{border:0;padding:6px 12px;min-height:40px;color:var(--mut)}#acc button:hover{color:var(--ink)}#acc button[aria-pressed=true]{background:var(--soft);color:var(--ink)}#acc #desh{color:var(--act)}
 #hoyb{position:relative}#hn{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}#hoyb.avisa::after{content:'';width:9px;height:9px;border-radius:50%;background:var(--lucas);position:absolute;right:-1px;top:3px;animation:late 1.4s ease-in-out infinite}@keyframes late{50%{transform:scale(1.55)}}
 header{display:grid;grid-template-columns:1fr auto 1fr auto;align-items:center}header h1{display:none}nav{margin:0}#acc{justify-self:end}
@@ -296,7 +296,7 @@ const PAIS={"Spain":"M533 338L529 338L524 338L524 335L526 332L528 335L533 336ZM6
 ;
 const $=i=>document.getElementById(i),el=(t,a={},...k)=>{const e=document.createElement(t);if(t=='button')e.type='button';for(const x in a)x=='on'?e.addEventListener('click',a[x]):x in e&&x!='list'?e[x]=a[x]:e.setAttribute(x,a[x]);e.append(...k.flat().filter(x=>x!=null&&x!==false));return e},
 sv=(t,a={},...k)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const x in a)e.setAttribute(x,a[x]);e.append(...k);return e};
-const LN={lucas:'Lucas',papeles:'Papeles',dinero:'Dinero',vivienda:'Vivienda',ruta:'Ruta'},LK=Object.keys(LN),col=l=>`var(--${l})`;
+const LN={lucas:'Lucas',papeles:'Papeles',dinero:'Dinero',vivienda:'Vivienda',ruta:'Ruta',personal:'Personal'},LK=Object.keys(LN),col=l=>`var(--${l})`;
 const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],DS=['dom','lun','mar','mié','jue','vie','sáb'];
 const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)},iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const add=(s,n)=>{const d=pd(s);if(typeof n=='string')d.setMonth(d.getMonth()+parseInt(n));else d.setDate(d.getDate()+n);return iso(d)},dif=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
